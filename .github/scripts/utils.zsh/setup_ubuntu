@@ -1,4 +1,4 @@
-autoload -Uz log_error log_status log_info mkcd
+autoload -Uz log_error log_status log_info log_warning mkcd
 
 if (( ! ${+project_root} )) {
   log_error "'project_root' not set. Please set before running ${0}."
@@ -35,7 +35,20 @@ if (( ! (${skips[(Ie)all]} + ${skips[(Ie)deps]}) )) {
     sudo apt-get install ${apt_args} gcc-${${target##*-}//_/-}-linux-gnu g++-${${target##*-}//_/-}-linux-gnu
   }
 
-  sudo add-apt-repository --yes ppa:obsproject/obs-studio
+  # add-apt-repository は PPA の情報を Launchpad の API から取得する。
+  # この API は断続的に 502 を返し、応答を途中で切断することもあるため、失敗したら間隔を広げながらやり直す
+  local -i ppa_max_attempts=5
+  local -i ppa_retry_interval=15
+  local -i ppa_attempt=1
+  until sudo add-apt-repository --yes ppa:obsproject/obs-studio; do
+    if (( ppa_attempt >= ppa_max_attempts )) {
+      log_error "add-apt-repository failed ${ppa_attempt} times."
+      return 2
+    }
+    log_warning "add-apt-repository failed (attempt ${ppa_attempt}/${ppa_max_attempts}), retrying in $(( ppa_attempt * ppa_retry_interval )) seconds..."
+    sleep $(( ppa_attempt * ppa_retry_interval ))
+    (( ppa_attempt += 1 ))
+  done
   sudo apt update
 
   sudo apt-get install ${apt_args} \
