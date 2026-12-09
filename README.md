@@ -4,7 +4,7 @@ OBS Studio 向けの、グラデーションのしま模様が流れるシンプ
 
 A simple input source plugin for OBS Studio that draws flowing gradient stripes.
 
-[配信プラグイン倉庫くん](https://soko-kun.allegromoltov.jp/plugins/allegromoltov/simple-gradient-stripes) にも掲載しています。 / Also listed on [Plugin Soko-kun](https://soko-kun.allegromoltov.jp/plugins/allegromoltov/simple-gradient-stripes?lang=en).
+[配信プラグイン倉庫くん](https://soko-kun.a11v.dev/plugins/allegromoltov/simple-gradient-stripes) にも掲載しています。 / Also listed on [Plugin Soko-kun](https://soko-kun.a11v.dev/plugins/allegromoltov/simple-gradient-stripes?lang=en).
 
 ![シンプルグラデーションストライプのプロパティで地の色を変えながら、しま模様が流れる様子](docs/images/simple-gradient-stripes.gif)
 
