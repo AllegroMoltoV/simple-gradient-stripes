@@ -1,5 +1,7 @@
 # シンプルグラデーションストライプ / Simple Gradient Stripes
 
+[![a11v lab](https://a11v.dev/badge.svg)](https://a11v.dev/simple-gradient-stripes)
+
 OBS Studio 向けの、グラデーションのしま模様が流れるシンプルな入力ソースのプラグインです。
 
 A simple input source plugin for OBS Studio that draws flowing gradient stripes.
@@ -172,3 +174,15 @@ AllegroMoltoV - https://www.allegromoltov.jp
 ### v1.0.0
 
 - 最初の公開版です。
+
+## 配布ファイルの確認
+
+ダウンロードしたファイルのSHA-256を計算し、GitHub Releasesの同じ版、同じファイル名に表示される値と照合してください。値が一致したファイルだけを使います。
+
+---
+
+<img src="https://raw.githubusercontent.com/AllegroMoltoV/a11v-dev/main/site/assets/logo-on-light.svg#gh-light-mode-only" alt="a11v lab" width="120"><img src="https://raw.githubusercontent.com/AllegroMoltoV/a11v-dev/main/site/assets/logo-on-dark.svg#gh-dark-mode-only" alt="a11v lab" width="120">
+
+by [a11v lab](https://a11v.dev/simple-gradient-stripes).
+
+a11v lab のロゴは、このリポジトリのライセンスの対象外です。 / The a11v lab logo is not covered by this repository's license.
